@@ -3,6 +3,7 @@ package com.nqadmin.rowset;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -31,6 +32,26 @@ class JdbcRowSetImplIntegrationTest {
             statement.execute("CREATE TABLE ITEMS (ID INTEGER PRIMARY KEY, LABEL VARCHAR(40))");
             statement.execute("INSERT INTO ITEMS (ID, LABEL) VALUES (1, 'alpha')");
             statement.execute("INSERT INTO ITEMS (ID, LABEL) VALUES (2, 'beta')");
+        }
+    }
+
+    @Test
+    void metadataRequiresAnExecutedResultSet() throws SQLException {
+        try (Connection connection = DriverManager.getConnection(url, "sa", "");
+                JdbcRowSetImpl rowSet = new JdbcRowSetImpl(connection)) {
+            assertThrows(SQLException.class, rowSet::getMetaData);
+            rowSet.setCommand("SELECT ID, LABEL FROM ITEMS");
+            assertThrows(SQLException.class, rowSet::getMetaData);
+
+            rowSet.execute();
+            assertEquals(2, rowSet.getMetaData().getColumnCount());
+            assertEquals("ID", rowSet.getMetaData().getColumnName(1));
+
+            rowSet.setCommand("SELECT LABEL FROM ITEMS");
+            assertThrows(SQLException.class, rowSet::getMetaData);
+            rowSet.execute();
+            assertEquals(1, rowSet.getMetaData().getColumnCount());
+            assertEquals("LABEL", rowSet.getMetaData().getColumnName(1));
         }
     }
 

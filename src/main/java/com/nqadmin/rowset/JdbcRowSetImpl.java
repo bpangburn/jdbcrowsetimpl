@@ -1595,21 +1595,8 @@ public class JdbcRowSetImpl extends BaseRowSet implements JdbcRowSet, Joinable {
      *     prepared statement, and result set
      */
     public ResultSetMetaData getMetaData() throws SQLException {
-
-        checkState();
-
-        // It may be the case that JdbcRowSet might not have been
-        // initialized with ResultSet handle and may be by PreparedStatement
-        // internally when we set JdbcRowSet.setCommand().
-        // We may require all the basic properties of setEscapeProcessing
-        // setMaxFieldSize etc. which an application can use before we call
-        // execute.
-        try {
-             checkState();
-        } catch(SQLException sqle) {
-             prepare();
-             // will return ResultSetMetaData
-             return ps.getMetaData();
+        if (rs == null) {
+            throw new SQLException(resBundle.handleGetObject("jdbcrowsetimpl.invalstate").toString());
         }
         return rs.getMetaData();
     }
