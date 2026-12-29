@@ -57,12 +57,12 @@
 
         <h2.version>2.5.252</h2.version>
 
-        <version.maven-enforcer-plugin>3.7.0</version.maven-enforcer-plugin>
+        <version.maven-enforcer-plugin>3.8.0</version.maven-enforcer-plugin>
         <version.maven-compiler-plugin>3.16.0</version.maven-compiler-plugin>
         <version.dependency-check-maven>13.1.0</version.dependency-check-maven>
         <!-- Local scans retain CVSS 7; CI can request report-only mode. -->
         <owasp.failBuildOnCVSS>7.0</owasp.failBuildOnCVSS>
-        <version.maven-source-plugin>3.4.0</version.maven-source-plugin>
+        <version.maven-source-plugin>3.5.0</version.maven-source-plugin>
         <version.maven-javadoc-plugin>3.12.0</version.maven-javadoc-plugin>
         <version.maven-gpg-plugin>3.2.8</version.maven-gpg-plugin>
         <version.central-publishing-maven-plugin>0.12.0</version.central-publishing-maven-plugin>
